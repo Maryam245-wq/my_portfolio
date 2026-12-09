@@ -17,20 +17,32 @@ export const Route = createFileRoute("/")({
 
 const sections = ["Home", "About", "Education", "Skills", "Projects", ...(portfolio.certifications.length ? ["Certifications"] : []), "Contact"];
 
+// Subtle pointer tilt on cards; skipped for reduced motion and touch.
+function useTilt() {
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !window.matchMedia("(hover: hover)").matches) return;
+    const cards = Array.from(document.querySelectorAll<HTMLElement>(".tilt"));
+    const move = (e: PointerEvent) => { const el = e.currentTarget as HTMLElement; const r = el.getBoundingClientRect(); el.style.setProperty("--ry", `${((e.clientX - r.left) / r.width - .5) * 8}deg`); el.style.setProperty("--rx", `${-((e.clientY - r.top) / r.height - .5) * 8}deg`); };
+    const leave = (e: PointerEvent) => { const el = e.currentTarget as HTMLElement; el.style.setProperty("--rx", "0deg"); el.style.setProperty("--ry", "0deg"); };
+    cards.forEach(c => { c.addEventListener("pointermove", move); c.addEventListener("pointerleave", leave); });
+    return () => cards.forEach(c => { c.removeEventListener("pointermove", move); c.removeEventListener("pointerleave", leave); });
+  }, []);
+}
+
 function SectionTitle({ number, label, title, children }: { number: string; label: string; title: string; children?: ReactNode }) {
   return <div className="section-heading"><p className="eyebrow"><span>{number}</span> {label}</p><h2>{title}</h2>{children && <p className="section-description">{children}</p>}</div>;
 }
 
 function SecurityVisual() {
-  return <div className="security-visual">
+  return <div className="security-visual tilt">
     <div className="visual-topline"><span>THE FOUNDATION OF SECURITY</span><span aria-hidden="true">01 / 01</span></div>
     <svg viewBox="0 0 420 350" role="img" aria-labelledby="security-title" className="security-svg">
       <title id="security-title">A shield and padlock connected to a network, representing the foundations of cyber security</title>
       <g fill="none" stroke="currentColor" strokeWidth="1">
-        <circle cx="210" cy="170" r="130" strokeDasharray="3 8" opacity=".35" />
+        <circle className="orbit" cx="210" cy="170" r="130" strokeDasharray="3 8" opacity=".35" />
         <circle cx="210" cy="170" r="101" opacity=".2" />
         <path d="M45 86h61l35 36M45 254h60l42-40M375 86h-59l-35 36M375 254h-59l-42-40M210 21v41M210 278v44" opacity=".55" />
-        <path d="M210 78c30 23 60 30 81 34v66c0 51-45 78-81 96-36-18-81-45-81-96v-66c21-4 51-11 81-34Z" fill="var(--secondary)" strokeWidth="2" />
+        <path className="shield-3d" d="M210 78c30 23 60 30 81 34v66c0 51-45 78-81 96-36-18-81-45-81-96v-66c21-4 51-11 81-34Z" fill="var(--secondary)" strokeWidth="2" />
         <path d="M210 94c23 17 47 25 65 29v54c0 40-34 64-65 80-31-16-65-40-65-80v-54c18-4 42-12 65-29Z" opacity=".4" />
         <rect x="182" y="157" width="56" height="47" rx="6" fill="var(--background)" strokeWidth="2" />
         <path d="M193 157v-13a17 17 0 0 1 34 0v13" strokeWidth="3" />
@@ -46,6 +58,7 @@ function Index() {
   const hydrated = useHydrated();
   const [menuOpen, setMenuOpen] = useState(false);
   const [active, setActive] = useState("home");
+  useTilt();
   useEffect(() => {
     const observer = new IntersectionObserver(entries => {
       for (const entry of entries) if (entry.isIntersecting) setActive(entry.target.id);
@@ -87,23 +100,23 @@ function Index() {
 
       <section id="education" className="section tinted-section"><div className="container">
         <SectionTitle number="02" label="EDUCATION" title="Where my journey starts." />
-        <div className="education-card"><div className="icon-tile"><GraduationCap size={31} strokeWidth={1.5} /></div><div className="education-main"><span className="card-kicker">UNDERGRADUATE STUDIES</span><h3>BS Cyber Security</h3><p>{portfolio.institution}</p></div><div className="semester"><span>ACADEMIC LEVEL</span><strong>First Semester</strong><p>Building a foundation in cyber security</p></div></div>
+        <div className="education-card tilt"><div className="icon-tile"><GraduationCap size={31} strokeWidth={1.5} /></div><div className="education-main"><span className="card-kicker">UNDERGRADUATE STUDIES</span><h3>BS Cyber Security</h3><p>{portfolio.institution}</p></div><div className="semester"><span>ACADEMIC LEVEL</span><strong>First Semester</strong><p>Building a foundation in cyber security</p></div></div>
       </div></section>
 
       <section id="skills" className="section"><div className="container">
         <SectionTitle number="03" label="TECHNICAL SKILLS" title="Learning, one skill at a time.">These are skills I am currently learning or developing — not areas of professional expertise.</SectionTitle>
-        <div className="skills-grid">{portfolio.skills.map(skill => <article className="skill-card" key={skill}><div className="skill-card-top"><Code2 size={24} strokeWidth={1.5} /><span className="status-tag">Currently learning</span></div><h3>{skill}</h3><p>Developing my understanding through coursework and hands-on practice.</p><div className="skill-card-bottom"><BookOpen size={15} /> Learning & developing</div></article>)}<div className="skills-aside"><span className="card-kicker">MY APPROACH</span><p>Understand the basics.<br />Put them into practice.<br />Keep asking questions.</p><span>Progress over perfection.</span></div></div>
+        <div className="skills-grid">{portfolio.skills.map(skill => <article className="skill-card tilt" key={skill}><div className="skill-card-top"><Code2 size={24} strokeWidth={1.5} /><span className="status-tag">Currently learning</span></div><h3>{skill}</h3><p>Developing my understanding through coursework and hands-on practice.</p><div className="skill-card-bottom"><BookOpen size={15} /> Learning & developing</div></article>)}<div className="skills-aside"><span className="card-kicker">MY APPROACH</span><p>Understand the basics.<br />Put them into practice.<br />Keep asking questions.</p><span>Progress over perfection.</span></div></div>
       </div></section>
 
       <section id="projects" className="section tinted-section"><div className="container">
         <SectionTitle number="04" label="PROJECTS" title="Putting learning into practice.">A space for the work I create as my knowledge grows.</SectionTitle>
-        {portfolio.projects.length ? <div className="projects-grid">{portfolio.projects.map(project => <article key={project.title} className="project-card"><Code2 size={25} /><h3>{project.title}</h3><p>{project.description}</p><ul className="tool-list">{project.tools.map(tool => <li key={tool}>{tool}</li>)}</ul>{project.url && contactHref(project.url, "url") && <a href={project.url} target="_blank" rel="noopener noreferrer">View project <ExternalLink size={16} /></a>}</article>)}</div> : <div className="empty-projects"><div className="icon-tile"><Terminal size={28} strokeWidth={1.5} /></div><span className="card-kicker">THE NEXT CHAPTER</span><h3>Good things take practice.</h3><p>Projects coming soon — I am currently building my skills through coursework and practical exercises.</p><span className="project-placeholder">{portfolio.projectsPlaceholder}</span></div>}
+        {portfolio.projects.length ? <div className="projects-grid">{portfolio.projects.map(project => <article key={project.title} className="project-card tilt"><div className="project-visual" aria-hidden="true"><div className="cube"><span /><span /><span /></div></div><h3>{project.title}</h3><p>{project.description}</p><ul className="tool-list" aria-label="Project type">{project.tools.map(tool => <li key={tool}>{tool}</li>)}</ul>{project.url && contactHref(project.url, "url") && <a href={project.url} target="_blank" rel="noopener noreferrer">View project <ExternalLink size={16} /></a>}</article>)}</div> : <div className="empty-projects"><div className="icon-tile"><Terminal size={28} strokeWidth={1.5} /></div><span className="card-kicker">THE NEXT CHAPTER</span><h3>Good things take practice.</h3><p>Projects coming soon — I am currently building my skills through coursework and practical exercises.</p><span className="project-placeholder">{portfolio.projectsPlaceholder}</span></div>}
       </div></section>
 
-      {portfolio.certifications.length > 0 && <section id="certifications" className="section"><div className="container"><SectionTitle number="05" label="CERTIFICATIONS & ACHIEVEMENTS" title="Milestones along the way." /><ul className="certification-list">{portfolio.certifications.map(item => <li key={item}><Check size={18} />{item}</li>)}</ul></div></section>}
+      <section aria-labelledby="cert-note-title" className="section"><div className="container"><h2 id="cert-note-title" className="sr-only">Certifications and achievements</h2>{portfolio.certifications.length > 0 ? <ul className="certification-list">{portfolio.certifications.map(item => <li key={item}><Check size={18} />{item}</li>)}</ul> : <p className="cert-note"><GraduationCap size={20} aria-hidden="true" /> Certifications and achievements will be added here as I progress.</p>}</div></section>
 
       <section id="contact" className="section dark-surface contact-section"><div className="container contact-grid">
-        <div><SectionTitle number={portfolio.certifications.length ? "06" : "05"} label="CONTACT" title="Let’s connect.">A conversation can be the start of something worth learning. I’d be happy to connect with classmates, instructors, and others interested in cyber security.</SectionTitle><p className="contact-note">Real contact details will be added here.</p></div>
+        <div><SectionTitle number="05" label="CONTACT" title="Let’s connect.">A conversation can be the start of something worth learning. I’d be happy to connect with classmates, instructors, and others interested in cyber security.</SectionTitle></div>
         <div className="contact-list">{[{ label: "Email", value: portfolio.email, kind: "email" as const, icon: Mail }, { label: "LinkedIn", value: portfolio.linkedin, kind: "url" as const, icon: Linkedin }, { label: "GitHub", value: portfolio.github, kind: "url" as const, icon: Github }].map(({label,value,kind,icon:Icon}) => { const href = contactHref(value,kind); const content = <><Icon size={22} strokeWidth={1.5} /><div><span>{label}</span><strong>{value}</strong></div>{href && <ArrowRight size={20} />}</>; return href ? <a className="contact-item" key={label} href={href} {...(kind === "url" ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{content}</a> : <div className="contact-item" key={label}>{content}</div>; })}</div>
       </div></section>
     </main>

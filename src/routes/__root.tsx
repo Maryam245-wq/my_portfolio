@@ -81,10 +81,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "[YOUR NAME] | Cyber Security Student" },
+      { title: "Maryam Sagheer | Cyber Security Student" },
       { name: "description", content: "A first-semester BS Cyber Security student’s honest learning portfolio." },
-      { name: "author", content: "[YOUR NAME]" },
-      { property: "og:title", content: "[YOUR NAME] | Cyber Security Student" },
+      { name: "author", content: "Maryam Sagheer" },
+      { property: "og:title", content: "Maryam Sagheer | Cyber Security Student" },
       { property: "og:description", content: "A first-semester BS Cyber Security student’s honest learning portfolio." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

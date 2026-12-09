@@ -1,3 +1,2 @@
 # Portfolio tasks
-- [x] Create the complete single-page portfolio with exact placeholders and palette.
-- [x] Verify honest-content rules, navigation, mobile menu, anchors and layouts.
+- [x] Build portfolio with Maryam’s real details and dark purple 3D theme.

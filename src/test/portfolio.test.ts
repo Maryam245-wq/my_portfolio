@@ -13,9 +13,12 @@ describe("Honest portfolio content", () => {
     expect(contactHref("javascript:alert(1)", "url")).toBeNull();
     expect(contactHref("not an email", "email")).toBeNull();
   });
-  it("has no invented projects or certifications", () => {
-    expect(portfolio.projects).toEqual([]);
+  it("uses only the supplied projects, skills and contact details", () => {
+    expect(portfolio.projects.map(p => p.title)).toEqual(["Cyphra: 3D Linux Learning Game", "Phishing City: 3D Cyber Security Game"]);
+    expect(portfolio.projects.every(p => !p.url)).toBe(true);
     expect(portfolio.certifications).toEqual([]);
-    expect(portfolio.skills).toEqual(["[YOUR CURRENT SKILLS]"]);
+    expect(portfolio.skills).toEqual(["Linux Basics", "CTF Player", "C++ Basics", "Wireshark Basics"]);
+    expect(contactHref(portfolio.email, "email")).toBe("mailto:2603654@students.au.edu.pk");
+    expect(contactHref(portfolio.github, "url")).toBe("https://github.com/Maryam245-wq");
   });
 });

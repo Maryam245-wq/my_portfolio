@@ -1,15 +1,18 @@
 // Replace these values with your real information. Unfilled contacts stay plain text.
 export const portfolio = {
-  name: "[YOUR NAME]",
-  institution: "[YOUR INSTITUTION NAME]",
-  interests: "[YOUR INTERESTS]",
-  skills: ["[YOUR CURRENT SKILLS]"],
-  projectsPlaceholder: "[YOUR REAL PROJECTS]",
-  projects: [] as PortfolioProject[],
+  name: "Maryam Sagheer",
+  institution: "Air University, Islamabad",
+  interests: "Journaling and Computing",
+  skills: ["Linux Basics", "CTF Player", "C++ Basics", "Wireshark Basics"],
+  projectsPlaceholder: "",
+  projects: [
+    { title: "Cyphra: 3D Linux Learning Game", description: "A 3D game project built around learning Linux, created as part of my hands-on learning journey.", tools: ["Game project", "Linux learning"] },
+    { title: "Phishing City: 3D Cyber Security Game", description: "A 3D game project themed around cyber security and recognising phishing, created while learning the fundamentals.", tools: ["Game project", "Cyber security awareness"] },
+  ] as PortfolioProject[],
   certifications: [] as string[],
-  email: "[YOUR EMAIL]",
-  linkedin: "[YOUR LINKEDIN URL]",
-  github: "[YOUR GITHUB URL]",
+  email: "2603654@students.au.edu.pk",
+  linkedin: "https://www.linkedin.com/in/maryam-sagheer-0b4562445?utm_source=share_via&utm_content=profile&utm_medium=member",
+  github: "https://github.com/Maryam245-wq",
 };
 
 export interface PortfolioProject {
