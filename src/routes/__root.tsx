@@ -12,6 +12,7 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { profile } from "../lib/portfolio";
 
 function NotFoundComponent() {
   return (
@@ -81,11 +82,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Maryam Sagheer | Cyber Security Student" },
-      { name: "description", content: "A first-semester BS Cyber Security student’s honest learning portfolio." },
-      { name: "author", content: "Maryam Sagheer" },
-      { property: "og:title", content: "Maryam Sagheer | Cyber Security Student" },
-      { property: "og:description", content: "A first-semester BS Cyber Security student’s honest learning portfolio." },
+      { title: `${profile.name} | ${profile.program} Student` },
+      { name: "description", content: `${profile.semester} ${profile.program} student at ${profile.institution}. An honest learning portfolio.` },
+      { name: "author", content: profile.name },
+      { property: "og:title", content: `${profile.name} | ${profile.program} Student` },
+      { property: "og:description", content: `${profile.semester} ${profile.program} student at ${profile.institution}. An honest learning portfolio.` },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
