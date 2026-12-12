@@ -22,3 +22,4 @@ cd <repository-name>
 npm i
 npm run dev
 ```
+Live Portfolio: https://my-portfolio-p316.netlify.app
