@@ -77,6 +77,7 @@ export const skills: Skill[] = [
   { name: "CTF Player", note: "Developing my understanding through coursework and hands-on practice.", icon: "flag" },
   { name: "C++ Basics", note: "Developing my understanding through coursework and hands-on practice.", icon: "code" },
   { name: "Wireshark Basics", note: "Developing my understanding through coursework and hands-on practice.", icon: "network" },
+  { name: "Networking Fundamentals", note: "Exploring TCP/IP, DNS, HTTP/HTTPS, and packet flow.", icon: "network" },
 ];
 
 // PROJECTS: technologies and url are optional. A project link appears only when
